@@ -1,0 +1,67 @@
+server:
+  port: 8181
+#spring:
+#  datasource:
+#    name: DruidDataSource
+#    type: com.alibaba.druid.pool.DruidDataSource
+#    #druid相关配置
+#    driverClassName: dm.jdbc.driver.DmDriver
+#    #基本属性
+#    #    url: jdbc:mysql://localhost:3306/test?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&serverTimezone=Asia/Shanghai&useSSL=false
+#    url: jdbc:dm://localhost:5236/SYSDBA
+#    username: SYSDBA
+#    password: Root123456
+#    initialSize: 1
+#    minIdle: 1
+#    maxActive: 20
+#    #获取连接等待超时时间
+#    maxWait: 60000
+#    #间隔多久进行一次检测，检测需要关闭的空闲连接
+#    timeBetweenEvictionRunsMillis: 60000
+#    #一个连接在池中最小生存的时间
+#    minEvictableIdleTimeMillis: 300000
+#    validationQuery: SELECT 'x'
+#    testWhileIdle: true
+#    testOnBorrow: false
+#    testOnReturn: false
+#回调接口地址
+callbackurlconfig:
+  callbackUrl: http://192.168.14.199:8081/CQS/dzResult
+#星下点
+trackreq:
+  #星下点距离最小值
+  carrierCountA: 0
+  #星下点距离最大值
+  carrierCountB: 2500
+  #CEP精度
+  cepLongitude: 2
+base:
+  #服务器侦测数据、真值的文件夹位置
+  path: /data/dz/Data/
+  #path: C:\Users\Administrator\Desktop\htkgFiles\
+#定时任务自动执行时间间隔。单位：毫秒 每3分钟（180秒）执行一次
+task:
+  time: 180000
+  noticeUrl: http://192.168.14.199:8081/CQS/dzStatus
+spring:
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 1024MB
+  datasource:
+    druid:
+      # 添加达梦专用配置
+      connection-properties:
+        allowMultiQueries: true
+        zeroDateTimeBehavior: convertToNull
+      # 连接保活配置
+      keep-alive: true
+      # 连接泄漏检测
+      remove-abandoned: true
+      remove-abandoned-timeout: 180
+      #达梦8
+      driver-class-name: dm.jdbc.driver.DmDriver
+      url: jdbc:dm://localhost:5236/DAMENG?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true
+      username: SYSDBA
+      #password: SYSDBA
+      password: 3kFgONOJNEdCswpYIGttqlmBOaNjpo9RvcLozq3rBuxqVBa4
